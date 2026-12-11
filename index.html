@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabor Latino — Cocina de Autor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--amber:#d97706;--amber2:#f59e0b;--dark:#0d0906;--card:#1a1209;--txt:#f5f0e8;--muted:#a89880}
+body{background:var(--dark);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+nav{position:fixed;top:0;width:100%;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(13,9,6,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:100;border-bottom:1px solid rgba(217,119,6,.18)}
+.logo{font-family:'Playfair Display';font-size:24px;letter-spacing:2px;color:var(--amber2);font-weight:800}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:13px;letter-spacing:1.5px;transition:.3s;text-transform:uppercase}
+nav a:hover{color:var(--amber2)}
+.btn-nav{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a0f05;padding:10px 24px;border-radius:40px;font-weight:700;text-decoration:none;font-size:13px;letter-spacing:1px;transition:.3s}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(217,119,6,.45)}
+@media(max-width:820px){nav ul{display:none}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;position:relative;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,6,.5),rgba(13,9,6,.93));z-index:1}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-family:'Playfair Display';font-size:clamp(56px,12vw,140px);line-height:.9;letter-spacing:3px;color:#fff;text-shadow:0 0 70px rgba(217,119,6,.4);font-weight:800}
+.hero h1 span{color:var(--amber2);display:block}
+.hero .sub{margin-top:18px;font-size:clamp(13px,2vw,17px);letter-spacing:6px;text-transform:uppercase;color:var(--amber2);font-weight:600}
+.hero p{max-width:560px;margin:26px auto;color:var(--muted);font-size:16px;line-height:1.7}
+.cta{display:inline-block;margin-top:10px;padding:16px 44px;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a0f05;font-weight:800;letter-spacing:2px;border-radius:50px;text-decoration:none;transition:.35s;box-shadow:0 10px 40px rgba(217,119,6,.4);font-size:14px}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 55px rgba(217,119,6,.6)}
+.hero-badges{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:1px}
+
+section{padding:100px 6%}
+.sec-title{font-family:'Playfair Display';font-size:clamp(34px,6vw,58px);letter-spacing:2px;text-align:center;margin-bottom:10px;font-weight:800}
+.sec-title span{color:var(--amber2)}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:50px;font-size:15px;letter-spacing:1px}
+
+.tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.tab{padding:10px 26px;border-radius:40px;border:1px solid rgba(217,119,6,.3);background:transparent;color:var(--txt);font-size:13px;letter-spacing:1px;cursor:pointer;transition:.3s;text-transform:uppercase;font-weight:600}
+.tab.active,.tab:hover{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a0f05;border-color:transparent}
+
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.dish{background:rgba(26,18,9,.75);backdrop-filter:blur(12px);border:1px solid rgba(217,119,6,.16);border-radius:20px;overflow:hidden;transition:.4s}
+.dish:hover{border-color:var(--amber2);transform:translateY(-8px);box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.dish-img{width:100%;height:210px;object-fit:cover;transition:.5s}
+.dish:hover .dish-img{transform:scale(1.06)}
+.dish-body{padding:24px 26px 28px}
+.dish .cat{font-size:11px;letter-spacing:2px;color:var(--amber2);text-transform:uppercase;font-weight:700;margin-bottom:8px;display:block}
+.dish h3{font-size:20px;margin-bottom:8px;font-family:'Playfair Display';font-weight:600}
+.dish p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:16px}
+.dish .foot{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'Playfair Display';font-size:26px;color:var(--amber2);font-weight:800}
+.add-btn{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a0f05;border:none;padding:10px 20px;border-radius:30px;font-weight:800;font-size:12px;letter-spacing:1px;cursor:pointer;transition:.3s;text-transform:uppercase}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(217,119,6,.5)}
+
+#galeria{background:linear-gradient(180deg,var(--dark),#120c07)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal img{width:100%;height:280px;object-fit:cover;border-radius:16px;transition:.45s;cursor:pointer}
+.gal img:hover{transform:scale(1.03);filter:brightness(1.1)}
+
+#resenas{background:radial-gradient(ellipse at 50% 0%,rgba(217,119,6,.1),transparent 60%)}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.res{background:rgba(26,18,9,.72);backdrop-filter:blur(12px);border:1px solid rgba(217,119,6,.16);border-radius:18px;padding:32px 28px;transition:.35s}
+.res:hover{transform:translateY(-5px);border-color:rgba(217,119,6,.45)}
+.res .stars{color:var(--amber2);font-size:16px;margin-bottom:14px;letter-spacing:2px}
+.res p{color:var(--txt);font-size:15px;line-height:1.7;font-style:italic;margin-bottom:16px}
+.res .name{color:var(--amber2);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+
+#reservar{background:linear-gradient(180deg,#120c07,var(--dark))}
+.form-box{max-width:580px;margin:0 auto;background:rgba(26,18,9,.78);backdrop-filter:blur(14px);border:1px solid rgba(217,119,6,.22);border-radius:24px;padding:46px 38px}
+.form-box label{display:block;font-size:11px;letter-spacing:2.5px;color:var(--amber2);text-transform:uppercase;margin-bottom:8px;margin-top:20px;font-weight:600}
+.form-box label:first-child{margin-top:0}
+.form-box input,.form-box select{width:100%;padding:15px 18px;background:#0d0906;border:1px solid #2e2114;border-radius:12px;color:var(--txt);font-size:15px;font-family:'Inter';transition:.25s}
+.form-box input:focus,.form-box select:focus{outline:none;border-color:var(--amber2);box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.form-box button{margin-top:34px;width:100%;padding:17px;background:linear-gradient(135deg,var(--amber),var(--amber2));border:none;border-radius:14px;color:#1a0f05;font-weight:800;font-size:15px;letter-spacing:2px;cursor:pointer;transition:.3s;text-transform:uppercase}
+.form-box button:hover{transform:translateY(-2px);box-shadow:0 14px 45px rgba(217,119,6,.5)}
+
+.faq{max-width:760px;margin:0 auto}
+.faq-item{background:rgba(26,18,9,.68);border:1px solid rgba(217,119,6,.16);border-radius:14px;margin-bottom:14px;overflow:hidden;transition:.3s}
+.faq-item:hover{border-color:rgba(217,119,6,.4)}
+.faq-q{padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.faq-q .plus{color:var(--amber2);font-size:22px;transition:.3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.4s;padding:0 26px;color:var(--muted);font-size:14px;line-height:1.7}
+.faq-item.open .faq-a{max-height:200px;padding:0 26px 22px}
+
+footer{background:#070402;border-top:1px solid rgba(217,119,6,.15);padding:60px 6% 30px;text-align:center}
+footer .f-logo{font-family:'Playfair Display';font-size:28px;letter-spacing:3px;color:var(--amber2);margin-bottom:16px;font-weight:800}
+footer .f-info{color:var(--muted);font-size:14px;line-height:2;margin-bottom:22px}
+footer .f-info a{color:var(--amber2);text-decoration:none}
+footer .f-copy{color:#4a3d2e;font-size:12px;letter-spacing:1px;border-top:1px solid #1a1209;padding-top:24px;margin-top:24px}
+
+.wa-float{position:fixed;bottom:24px;right:24px;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(37,211,102,.45);z-index:200;transition:.3s;animation:pulse 2.5s infinite}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:34px;height:34px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(37,211,102,.45)}50%{box-shadow:0 8px 45px rgba(37,211,102,.7)}}
+
+.cart-bar{position:fixed;bottom:0;left:0;width:100%;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a0f05;padding:16px 6%;display:none;justify-content:space-between;align-items:center;z-index:150;font-weight:800;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.cart-bar.show{display:flex}
+.cart-bar button{background:#1a0f05;color:var(--amber2);border:none;padding:12px 28px;border-radius:40px;font-weight:800;letter-spacing:1px;cursor:pointer;text-transform:uppercase;font-size:13px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo" id="logo">SABOR LATINO</div>
+  <ul>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+  <a class="btn-nav" id="navWa" href="#">Reservar Mesa</a>
+</nav>
+
+<header class="hero">
+  <img class="hero-img" id="heroImg" src="img/hero.jpg" alt="Sabor Latino">
+  <div class="hero-overlay"></div>
+  <h1 id="heroT1">SABOR</h1>
+  <h1><span id="heroT2">LATINO</span></h1>
+  <div class="sub" id="heroSub">Cocina de Autor</div>
+  <p id="heroDesc"></p>
+  <a class="cta" id="heroWa" href="#">RESERVAR POR WHATSAPP</a>
+  <div class="hero-badges">
+    <span>⭐ 4.8/5 en Google</span>
+    <span>🍽️ Cocina de autor</span>
+    <span>📱 Menú QR</span>
+  </div>
+</header>
+
+<section id="menu">
+  <h2 class="sec-title">Nuestro <span>Menú</span></h2>
+  <p class="sec-sub">Platos preparados con ingredientes frescos y técnica de autor</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="galeria">
+  <h2 class="sec-title">Nuestro <span>Ambiente</span></h2>
+  <p class="sec-sub">Un espacio pensado para disfrutar</p>
+  <div class="gal" id="galGrid"></div>
+</section>
+
+<section id="resenas">
+  <h2 class="sec-title">Lo que dicen <span>nuestros clientes</span></h2>
+  <p class="sec-sub">Experiencias que se repiten</p>
+  <div class="res-grid" id="resGrid"></div>
+</section>
+
+<section id="reservar">
+  <h2 class="sec-title">Reserva tu <span>Mesa</span></h2>
+  <p class="sec-sub">Te confirmamos por WhatsApp al instante</p>
+  <div class="form-box">
+    <label>Nombre completo</label>
+    <input id="fNombre" type="text" placeholder="Tu nombre">
+    <label>Personas</label>
+    <select id="fPersonas">
+      <option value="1">1 persona</option>
+      <option value="2" selected>2 personas</option>
+      <option value="3">3 personas</option>
+      <option value="4">4 personas</option>
+      <option value="5+">5+ personas</option>
+    </select>
+    <label>Fecha</label>
+    <input id="fFecha" type="date">
+    <label>Hora</label>
+    <input id="fHora" type="time">
+    <button onclick="reservar()">Confirmar Reserva</button>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="sec-title">Preguntas <span>Frecuentes</span></h2>
+  <p class="sec-sub">Todo lo que necesitas saber</p>
+  <div class="faq" id="faqGrid"></div>
+</section>
+
+<footer>
+  <div class="f-logo" id="fLogo">SABOR LATINO</div>
+  <div class="f-info" id="fInfo"></div>
+  <div class="f-copy">© <span id="year"></span> Sabor Latino — Todos los derechos reservados</div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+</a>
+
+<div class="cart-bar" id="cartBar">
+  <span id="cartInfo">0 platos</span>
+  <button onclick="pedir()">Pedir por WhatsApp</button>
+</div>
+
+<script>
+let D = {};
+let carrito = [];
+let catActiva = 'Todos';
+const WA = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+async function init(){
+  try{ D = await (await fetch('data.json')).json(); }catch(e){ console.warn('data.json no cargado', e); }
+  document.getElementById('logo').textContent = (D.negocio||'SABOR LATINO').toUpperCase();
+  document.getElementById('fLogo').textContent = (D.negocio||'SABOR LATINO').toUpperCase();
+  if(D.hero){
+    document.getElementById('heroImg').src = D.hero.imagen || 'img/hero.jpg';
+    document.getElementById('heroT1').textContent = D.hero.titulo || 'SABOR';
+    document.getElementById('heroT2').textContent = D.hero.titulo2 || 'LATINO';
+    document.getElementById('heroSub').textContent = D.hero.subtitulo || '';
+  }
+  document.getElementById('heroDesc').textContent = D.descripcion || '';
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('fInfo').innerHTML = `📍 ${D.direccion||''}<br>🕐 ${D.horario||''}<br>📱 <a href="${WA('Hola, quiero información')}" target="_blank">${D.telefono||''}</a><br>📸 ${D.instagram||''}`;
+  document.getElementById('heroWa').href = WA('Hola, quiero reservar una mesa en Sabor Latino');
+  document.getElementById('navWa').href = WA('Hola, quiero reservar una mesa en Sabor Latino');
+  document.getElementById('waFloat').href = WA('Hola, quiero información sobre Sabor Latino');
+
+  renderTabs();
+  renderMenu();
+
+  const gg = document.getElementById('galGrid');
+  (D.galeria||[]).forEach(g=>gg.insertAdjacentHTML('beforeend', `<img class="reveal" src="${g}" alt="Galería" loading="lazy">`));
+
+  const rg = document.getElementById('resGrid');
+  (D.resenas||[]).forEach(r=>{
+    rg.insertAdjacentHTML('beforeend', `
+      <div class="res reveal">
+        <div class="stars">${'★'.repeat(r.estrellas||5)}</div>
+        <p>“${r.texto}”</p>
+        <div class="name">— ${r.nombre}</div>
+      </div>`);
+  });
+
+  const fg = document.getElementById('faqGrid');
+  (D.faq||[]).forEach(f=>{
+    fg.insertAdjacentHTML('beforeend', `
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">${f.p}<span class="plus">+</span></div>
+        <div class="faq-a">${f.r}</div>
+      </div>`);
+  });
+
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+function renderTabs(){
+  const cats = ['Todos', ...new Set((D.menu||[]).map(m=>m.categoria))];
+  const box = document.getElementById('tabs');
+  box.innerHTML = '';
+  cats.forEach(c=>{
+    box.insertAdjacentHTML('beforeend', `<button class="tab ${c===catActiva?'active':''}" onclick="setCat('${c}')">${c}</button>`);
+  });
+}
+
+function setCat(c){ catActiva = c; renderTabs(); renderMenu(); }
+
+function renderMenu(){
+  const box = document.getElementById('menuGrid');
+  box.innerHTML = '';
+  (D.menu||[]).filter(m=>catActiva==='Todos'||m.categoria===catActiva).forEach((m,i)=>{
+    box.insertAdjacentHTML('beforeend', `
+      <div class="dish reveal">
+        <img class="dish-img" src="${m.imagen}" alt="${m.nombre}" loading="lazy">
+        <div class="dish-body">
+          <span class="cat">${m.categoria||''}</span>
+          <h3>${m.icono||''} ${m.nombre}</h3>
+          <p>${m.descripcion}</p>
+          <div class="foot">
+            <span class="price">${m.precio}</span>
+            <button class="add-btn" onclick="agregar('${m.nombre.replace(/'/g,"\\'")}','${m.precio}')">+ Añadir</button>
+          </div>
+        </div>
+      </div>`);
+  });
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+function agregar(nombre, precio){
+  carrito.push({nombre, precio});
+  actualizarCarrito();
+}
+
+function actualizarCarrito(){
+  const bar = document.getElementById('cartBar');
+  const info = document.getElementById('cartInfo');
+  if(carrito.length > 0){
+    bar.classList.add('show');
+    info.textContent = `${carrito.length} plato${carrito.length>1?'s':''} — Total: ${carrito.map(c=>c.precio).join(' + ')}`;
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+function pedir(){
+  const lista = carrito.map(c=>`• ${c.nombre} — ${c.precio}`).join('\n');
+  const msg = `Hola, quiero ordenar:\n${lista}\n\nTotal: ${carrito.map(c=>c.precio).join(' + ')}`;
+  window.open(WA(msg), '_blank');
+}
+
+function reservar(){
+  const n = document.getElementById('fNombre').value.trim();
+  const p = document.getElementById('fPersonas').value;
+  const f = document.getElementById('fFecha').value;
+  const h = document.getElementById('fHora').value;
+  if(!n || !f || !h){ alert('Completa nombre, fecha y hora'); return; }
+  const msg = `Hola, soy ${n}. Quiero reservar mesa:\n👥 Personas: ${p}\n📅 Fecha: ${f}\n🕐 Hora: ${h}`;
+  window.open(WA(msg), '_blank');
+}
+
+init();
+</script>
+</body>
+</html>

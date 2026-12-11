@@ -1,0 +1,29 @@
+{
+  "negocio": "Sabor Latino",
+  "slogan": "Cocina de Autor",
+  "descripcion": "Restaurante de cocina latinoamericana contemporánea. Ingredientes frescos, técnica de autor y un ambiente cálido inolvidable.",
+  "telefono": "50588885678",
+  "whatsapp": "50588885678",
+  "direccion": "Carretera a Masaya Km 8, Managua, Nicaragua",
+  "horario": "Mar - Dom: 12:00 PM - 11:00 PM",
+  "instagram": "@saborlatino",
+  "paleta": { "primario": "#d97706", "secundario": "#f59e0b", "fondo": "#0d0906", "tarjeta": "#1a1209", "texto": "#f5f0e8", "muted": "#a89880" },
+  "hero": { "imagen": "img/hero.jpg", "titulo": "SABOR", "titulo2": "LATINO", "subtitulo": "Cocina de Autor" },
+  "menu": [
+    { "nombre": "Parrillada Premium", "descripcion": "Corte de res a la parrilla con vegetales rostizados y salsa de la casa.", "precio": "C$850", "imagen": "img/plato1.jpg", "categoria": "Platos Fuertes", "icono": "🥩" },
+    { "nombre": "Postre de Chocolate", "descripcion": "Volcán de chocolate con frutos rojos y helado artesanal.", "precio": "C$320", "imagen": "img/postre.jpg", "categoria": "Postres", "icono": "🍫" },
+    { "nombre": "Cóctel de la Casa", "descripcion": "Mezcla premium de ron añejo, hierbas frescas y cítricos.", "precio": "C$280", "imagen": "img/bebida.jpg", "categoria": "Bebidas", "icono": "🍹" }
+  ],
+  "galeria": [ "img/hero.jpg", "img/plato1.jpg", "img/postre.jpg", "img/bebida.jpg" ],
+  "resenas": [
+    { "nombre": "María G.", "texto": "La mejor parrillada que he probado en Managua. Ambiente espectacular.", "estrellas": 5 },
+    { "nombre": "José P.", "texto": "El postre de chocolate es de otro mundo. Volveré sin duda.", "estrellas": 5 },
+    { "nombre": "Ana L.", "texto": "Excelente servicio y cócteles únicos. Perfecto para celebraciones.", "estrellas": 5 }
+  ],
+  "faq": [
+    { "p": "¿Necesito reservación?", "r": "Recomendamos reservar por WhatsApp, especialmente los fines de semana." },
+    { "p": "¿Tienen menú QR?", "r": "Sí, escanea el código QR en tu mesa o pide el menú digital por WhatsApp." },
+    { "p": "¿Hacen eventos privados?", "r": "Sí, contamos con salón privado para eventos corporativos y celebraciones." }
+  ],
+  "admin": { "usuario": "admin", "clave": "sabor2024" }
+}
